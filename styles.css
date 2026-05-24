@@ -1,0 +1,138 @@
+
+/* Weights: 400, 600, 700 */
+
+:root {
+    --green: hsl(75, 94%, 57%);
+    --white: hsl(0, 0%, 100%);
+    --gray-1: hsl(0, 0%, 20%);
+    --gray-2: hsl(0, 0%, 12%);
+    --gray-3: hsl(0, 0%, 8%);
+}
+
+html {
+    font-size: 14px;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background-color: var(--gray-3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--gray-2);
+    border-radius: 15px;
+    padding: 38px;
+    max-width: 350px;
+    box-shadow: 0 0 0 2px var(--green), 0 0 5px 5px var(--gray-3) inset;
+    
+}
+
+img {
+    width: 30%;
+    margin-bottom: 24px;
+    border-radius: 50%;
+    display: block;
+    margin: 0px auto 20px auto;
+    
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 24px;
+    align-items: center;
+}
+
+.profile-info h1 {
+    color: var(--white);
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.profile-info p:first-of-type {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    background: linear-gradient(
+        70deg,
+        lightgreen 0%,
+        var(--green) 50%,
+        green 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: textShine 5s ease-in-out infinite alternate;
+}
+
+@keyframes textShine {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+.profile-info p:last-of-type {
+    color: #aaa;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.social-links {
+    display: flex;
+    gap: 16px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    background-color: var(--gray-1);
+    padding: 12px 24px;
+    border-radius: 4px;
+    width: 100%;
+    justify-content: center;
+    transition: 0.1s ease-out;
+}
+
+.social-links a:hover {
+    background-color: var(--green);
+    color: var(--gray-1);
+    scale: 1.05;
+    box-shadow: 4px 4px 0px var(--gray-1);
+    text-decoration: underline;
+}
+
+@media (min-width: 1024px) {
+    .card {
+        max-width: 400px;
+    }
+}
